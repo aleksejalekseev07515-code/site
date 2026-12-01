@@ -53,6 +53,7 @@
     <span class="badge">Обзор 2026</span>
     <h1>Онлайн-подготовка к ЕГЭ по английскому: сравнение школ</h1>
     <p>Собрали форматы, цены и условия ведущих онлайн-школ — групповые курсы и занятия с репетитором. Пробные уроки бесплатны почти везде, поэтому сравнить школы можно без вложений.</p>
+    <p style="margin-top:18px"><a class="cta" href="#compare" style="font-size:16px;padding:12px 24px">Сравнить школы и цены →</a></p>
     <img src="hero.png" alt="Онлайн-подготовка к ЕГЭ по английскому" class="hero-img" loading="eager">
   </div>
 </header>
@@ -96,7 +97,7 @@
         <tr>
           <td class="school">Умскул</td>
           <td>Групповые курсы + репетиторство 1-на-1</td>
-          <td>от 4 290 ₽/мес (годовой курс, рассрочка) · скидка до 35% на годовую подготовку</td>
+          <td>от 5 790 ₽/мес (годовой курс, 11 класс, рассрочка) · для 10 класса от 4 690 ₽/мес</td>
           <td>Пробное занятие за 0 ₽</td>
           <td>Узнаваемый бренд подготовки к ЕГЭ/ОГЭ, до 12 занятий в подарок на годовых тарифах</td>
         </tr>
@@ -117,7 +118,7 @@
       </tbody>
     </table>
   </div>
-  <p class="note">Цены зависят от тарифа, срока и действующих акций. Актуальность проверена 30.11.2026. Переходя по ссылкам, вы можете получить скидку — стоимость всегда уточняйте на сайте школы. Строка Foxford приведена для справки, прямой ссылки на неё нет.</p>
+  <p class="note">Цены зависят от тарифа, срока и действующих акций. Актуальность проверена 01.12.2026. Переходя по ссылкам, вы можете получить скидку — стоимость всегда уточняйте на сайте школы. Строка Foxford приведена для справки, прямой ссылки на неё нет.</p>
 </section>
 
 <!-- БЛОК 3: репетитор -->
@@ -203,18 +204,32 @@
 
 <footer>
   <div class="wrap">
-    Информационный обзор · Маркировка рекламы: erid добавляется к каждой партнёрской ссылке из кабинета CPA-сети · Яндекс Метрика: <span class="ph">[ID счётчика]</span>
+    Информационный обзор · Маркировка рекламы: erid добавляется к каждой партнёрской ссылке из кабинета CPA-сети · Яндекс Метрика № 114805940
   </div>
 </footer>
 
 <script>
-// Заглушка трекинга кликов: на проде заменить отправкой в Метрику (ym(...,'reachGoal','offer_click')) + postback-utm
+// Трекинг кликов по оффер-ссылкам: отправка в Метрику (цель offer_click)
 document.querySelectorAll('a[data-offer]').forEach(function(a){
   a.addEventListener('click', function(){
-    var offer = a.getAttribute('data-offer');
-    console.log('offer_click:', offer, a.getAttribute('data-erid'));
+    if (typeof ym !== 'undefined') { ym(114805940,'reachGoal','offer_click'); }
   });
 });
 </script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(114805940, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114805940" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </body>
 </html>
