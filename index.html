@@ -209,10 +209,20 @@
 </footer>
 
 <script>
-// Трекинг кликов по оффер-ссылкам: отправка в Метрику (цель offer_click)
+// Трекинг кликов: сводная цель offer_click + отдельные цели по школам
 document.querySelectorAll('a[data-offer]').forEach(function(a){
   a.addEventListener('click', function(){
-    if (typeof ym !== 'undefined') { ym(114805940,'reachGoal','offer_click'); }
+    if (typeof ym !== 'undefined') {
+      var offer = a.getAttribute('data-offer') || 'unknown';
+      ym(114805940,'reachGoal','offer_click');
+      ym(114805940,'reachGoal','offer_' + offer);
+    }
+  });
+});
+// Клик по CTA-кнопкам перехода к сравнению
+document.querySelectorAll('a[href="#compare"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    if (typeof ym !== 'undefined') { ym(114805940,'reachGoal','cta_compare'); }
   });
 });
 </script>
