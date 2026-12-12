@@ -8,21 +8,21 @@
 <style>
   :root{--acc:#2f6fed;--dark:#1c2333;--muted:#5b6577;--bg:#f6f8fb;--card:#ffffff;--ok:#1d9a6c;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.55}
+  body{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.55;font-size:18px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
   header{background:linear-gradient(135deg,#1c2333,#2f4a7a);color:#fff;padding:48px 0 40px}
-  header h1{font-size:clamp(24px,4vw,36px);margin-bottom:12px}
+  header h1{font-size:clamp(26px,5vw,40px);margin-bottom:12px}
   header p{opacity:.9;max-width:720px}
   .badge{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 14px;font-size:13px;margin-bottom:16px}
   section{padding:36px 0}
-  h2{font-size:clamp(20px,3vw,28px);margin-bottom:18px}
+  h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:18px}
   h3{font-size:18px;margin-bottom:8px}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
   .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
   .card .tag{font-size:12px;color:var(--acc);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-  .card p{color:var(--muted);font-size:14px;margin-top:6px}
+  .card p{color:var(--muted);font-size:16px;margin-top:6px}
   .tablewrap{overflow-x:auto;background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
-  table{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
+  table{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #edf0f5;vertical-align:top}
   th{background:#f0f3f9;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
   tr:last-child td{border-bottom:none}
@@ -33,11 +33,11 @@
   .ph{color:#b23f3f;font-weight:600}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
   .info{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
-  .info ul{margin:10px 0 0 18px;color:var(--muted);font-size:14px}
+  .info ul{margin:10px 0 0 18px;color:var(--muted);font-size:16px}
   .info li{margin-bottom:6px}
   details{background:var(--card);border-radius:12px;margin-bottom:10px;box-shadow:0 1px 6px rgba(20,30,60,.05)}
   summary{padding:14px 18px;font-weight:600;cursor:pointer}
-  details p{padding:0 18px 14px;color:var(--muted);font-size:14px}
+  details p{padding:0 18px 14px;color:var(--muted);font-size:16px}
   .disclaimer{background:#eef1f6;border-radius:12px;padding:16px 18px;font-size:13px;color:var(--muted)}
   footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center}
   .track-flag{font-size:12px;color:var(--ok);margin-top:6px}
@@ -50,17 +50,17 @@
 
 <header>
   <div class="wrap">
-    <span class="badge">Обзор 2026</span>
-    <h1>Онлайн-подготовка к ЕГЭ по английскому: сравнение школ</h1>
-    <p>Собрали форматы, цены и условия ведущих онлайн-школ — групповые курсы и занятия с репетитором. Пробные уроки бесплатны почти везде, поэтому сравнить школы можно без вложений.</p>
-    <p style="margin-top:18px"><a class="cta" href="#compare" style="font-size:16px;padding:12px 24px">Сравнить школы и цены →</a></p>
+    <span class="badge">Обзор 2026 · 5 школ</span>
+    <h1>Сравни 5 школ ЕГЭ по английскому — и начни бесплатно</h1>
+    <p>Цены, форматы и бесплатные пробные уроки — на одной таблице. До ЕГЭ около полугода — начинай сейчас.</p>
+    <p style="margin-top:18px"><a class="cta" href="#compare" style="font-size:16px;padding:12px 24px">Смотреть сравнение →</a></p>
     <img src="hero.webp" alt="Онлайн-подготовка к ЕГЭ по английскому" class="hero-img" width="1280" height="768" fetchpriority="high" decoding="async">
   </div>
 </header>
 
 <!-- БЛОК 1: сравнительная таблица -->
 <section class="wrap" id="compare">
-  <h2>Сравнение школ</h2>
+  <h2>Сравнение — коротко и по делу</h2>
   <div class="tablewrap">
     <table>
       <thead>
@@ -115,7 +115,7 @@
 
 <!-- БЛОК 2: сегментация -->
 <section class="wrap">
-  <h2>Какой формат выбрать?</h2>
+  <h2>Выбери свой формат</h2>
   <div class="cards">
     <div class="card">
       <span class="tag">Максимум баллов</span>
@@ -137,24 +137,23 @@
 
 <!-- БЛОК 3: репетитор -->
 <section class="wrap" id="tutor">
-  <h2>Репетитор по английскому для ЕГЭ: когда он нужен</h2>
+  <h2>Репетитор или курс: что реально работает?</h2>
   <div class="two">
     <div class="info">
       <h3>Группа против репетитора</h3>
       <ul>
-        <li><b>Групповой курс</b> — если нужно выстроить всю подготовку с нуля и есть время: система, дисциплина, дешевле за час.</li>
-        <li><b>Репетитор</b> — если база есть, а проблема в конкретных разделах (письменная часть, говорение) или экзамен близко.</li>
-        <li><b>Комбинация</b> — часто дают лучший результат: групповой курс плюс редкие индивидуальные занятия перед экзаменом.</li>
+        <li><b>Курс с группой</b> — строит систему с нуля, дешевле за час.</li>
+        <li><b>Репетитор</b> — бьёт точечно по слабым местам: письменная часть, говорение.</li>
+        <li><b>Сильная связка</b> — курс плюс несколько занятий перед экзаменом.</li>
       </ul>
     </div>
     <div class="info">
       <h3>Как проходит онлайн-занятие</h3>
       <ul>
-        <li>55-минутный урок по видеосвязи с интерактивной доской.</li>
-        <li>Преподаватель оценивает уровень и составляет личный план.</li>
-        <li>Домашние задания с проверкой и обратной связью.</li>
-        <li>Домашние задания с проверкой и обратной связью.</li>
-        <li>Первое занятие обычно бесплатное — так проверяют формат без риска.</li>
+        <li>55 минут по видеосвязи</li>
+        <li>Диагностика уровня и личный план</li>
+        <li>Домашка с проверкой</li>
+        <li>Первый урок — бесплатно</li>
       </ul>
       <a class="cta" href="https://kursy-tut.ru/2796030?erid=2bL9aMPo2e4BA5qnNJQK3unFWX" data-offer="avoskul">Подобрать репетитора бесплатно →</a>
       <!-- Партнёрская ссылка AV@SCHOOL (САЛИД, оффер 61125) с ERID: выплата 1 050 ₽ за бесплатный пробный урок + 7% с оплат клиента. Skyeng (ProCPA) — запасной вариант для замены при лучших условиях. -->
@@ -164,7 +163,7 @@
 
 <!-- БЛОК 4: устная часть -->
 <section class="wrap" id="speaking">
-  <h2>Устная часть ЕГЭ по английскому: короткий разбор</h2>
+  <h2>Говорение: здесь теряют баллы</h2>
   <div class="two">
     <div class="info">
       <h3>Из чего состоит устная часть</h3>
@@ -176,12 +175,12 @@
       </ul>
     </div>
     <div class="info">
-      <h3>Типичные ошибки</h3>
+      <h3>Где теряют баллы</h3>
       <ul>
-        <li>Длинные паузы и «эээ» — снижают балл за беглость.</li>
-        <li>Ответы одной фразой вместо развёрнутых 3–4 предложений.</li>
-        <li>Мало тренировок вслух: часть сдаётся в формате записи на компьютер.</li>
-        <li>Незнание шаблонов сравнения для задания 4 — их стоит отработать заранее.</li>
+        <li>«Эээ…» и паузы — минус за беглость</li>
+        <li>Ответ одной фразой вместо 3–4 предложений</li>
+        <li>Мало практики вслух</li>
+        <li>Нет шаблонов сравнения для задания 4</li>
       </ul>
       <img src="speaking.webp" alt="Устная часть ЕГЭ по английскому" class="blockimg" width="1000" height="777" decoding="async">
       <a class="cta" href="#compare">Школы с отработкой устной части →</a>
@@ -193,19 +192,19 @@
 <section class="wrap">
   <h2>Частые вопросы</h2>
   <details open>
-    <summary>Сколько стоит подготовка к ЕГЭ по английскому онлайн?</summary>
+    <summary>Сколько стоит подготовка?</summary>
     <p>Групповые годовые курсы обычно заметно дешевле индивидуальных занятий: итог зависит от школы, интенсивности и акций. Точные актуальные цены — в таблице сравнения выше и на сайтах школ.</p>
   </details>
   <details>
-    <summary>Можно ли подготовиться с нуля за один год?</summary>
+    <summary>Реально ли за один год?</summary>
     <p>При регулярных занятиях (3–4 раза в неделю) и грамотной программе — да, особенно если цель — базовый балл для поступления. Для топовых вузов стоит планировать 1,5–2 года.</p>
   </details>
   <details>
-    <summary>Когда лучше начинать подготовку?</summary>
+    <summary>Когда начинать?</summary>
     <p>Оптимально — за год до экзамена. Поздний старт компенсируется интенсивами и индивидуальными занятиями, но времени на отработку всех частей станет меньше.</p>
   </details>
   <details>
-    <summary>Чем онлайн-школа лучше офлайн-репетитора?</summary>
+    <summary>Онлайн или офлайн-репетитор?</summary>
     <p>Фиксированная программа под формат экзамена, проверенные материалы, записи занятий и бесплатный пробный урок. Офлайн-репетитор выигрывает в гибкости, но искать его дольше и дороже.</p>
   </details>
 </section>
