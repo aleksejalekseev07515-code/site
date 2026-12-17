@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мини-тест: английский для ЕГЭ</title>
+<style>
+  :root{--acc:#2f6fed;--dark:#1c2333;--muted:#5b6577;--bg:#f6f8fb;--card:#ffffff;--ok:#1d9a6c;--bad:#c0392b;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.5;font-size:16px;padding:16px}
+  .box{max-width:680px;margin:0 auto;background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+  .badge{display:inline-block;background:#e8effd;color:var(--acc);border-radius:16px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:10px}
+  h1{font-size:22px;margin-bottom:8px}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .progress{height:6px;background:#e6ebf3;border-radius:3px;overflow:hidden;margin-bottom:14px}
+  .progress i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .25s}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:12px}
+  .qtext em{color:var(--muted);font-style:normal;font-weight:400}
+  .opt{display:block;width:100%;text-align:left;background:#f4f7fc;border:2px solid #e2e8f2;color:var(--dark);
+       border-radius:10px;padding:11px 14px;font-size:15px;margin-bottom:8px;cursor:pointer;font-family:inherit}
+  .opt:hover{border-color:var(--acc)}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--ok);background:#e9f7f1;color:#14644a;font-weight:600}
+  .opt.wrong{border-color:var(--bad);background:#fbeceb}
+  .note{font-size:13px;color:var(--muted);background:#eef1f6;border-radius:8px;padding:9px 12px;margin:10px 0 12px}
+  .next,.cta,.retry{display:inline-block;border:none;border-radius:9px;padding:11px 18px;font-size:14px;font-weight:600;
+       cursor:pointer;font-family:inherit;text-decoration:none;text-align:center}
+  .next{background:#e8effd;color:var(--acc)}
+  .cta{background:var(--acc);color:#fff;display:block;width:100%}
+  .cta:hover{filter:brightness(1.08)}
+  .retry{background:transparent;color:var(--muted);border:1px solid #d5dce6;margin-top:10px}
+  .score{font-size:30px;font-weight:700;margin:6px 0 4px}
+  .verdict{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .fine{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <span class="badge">Мини-тест · 5 вопросов · ~2 минуты</span>
+
+  <div id="screen-start">
+    <h1>Проверь себя: английский для ЕГЭ</h1>
+    <p class="lead">Пять вопросов из реальных форматов экзамена: грамматика, словообразование, лексика и устройство устной части. Без регистрации и ввода данных.</p>
+    <button class="cta" id="start-btn" type="button">Пройти тест</button>
+  </div>
+
+  <div id="screen-quiz" class="hide">
+    <div class="progress"><i id="bar"></i></div>
+    <p class="qtext" id="qtext"></p>
+    <div id="opts"></div>
+    <p class="note hide" id="note"></p>
+    <button class="next hide" id="next-btn" type="button">Дальше →</button>
+  </div>
+
+  <div id="screen-result" class="hide">
+    <h1>Твой результат</h1>
+    <p class="score" id="score"></p>
+    <p class="verdict" id="verdict"></p>
+    <a class="cta" id="cta" href="#" target="_blank" rel="nofollow noopener"></a>
+    <p class="fine">Кнопка ведёт на сайт школы по партнёрской ссылке.</p>
+    <button class="retry" id="retry-btn" type="button">Пройти тест ещё раз</button>
+  </div>
+</div>
+
+<script>
+// ================== НАСТРОЙКИ ==================
+// AFFILIATE_URL — партнёрская ссылка оффера (сейчас: AV@SCHOOL / Авоскул, deeplink САЛИД с erid).
+// Замени на Skyeng или другой оффер при необходимости — править нужно только эту строку.
+const AFFILIATE_URL = "https://kursy-tut.ru/2796030?erid=2bL9aMPo2e4BA5qnNJQK3unFWX";
+// CTA_TEXT — текст кнопки под целевое действие оффера.
+const CTA_TEXT = "Записаться на бесплатный вводный урок";
+// Счётчик Метрики родительской страницы (same-origin iframe) — не менять.
+const COUNTER_ID = 114805940;
+// ===============================================
+
+const QUESTIONS = [
+  { q: "She <em>___</em> English since 2019.",
+    o: ["is studying", "has been studying", "studies", "was studying"], c: 1,
+    n: "Маркер «since» требует Present Perfect / Present Perfect Continuous — типичное задание на времена (19–20)."
+  },
+  { q: "Заполни пропуск словом из SUCCESS: «It was a very <em>___</em> solution».",
+    o: ["success", "successful", "succeeded", "successfully"], c: 1,
+    n: "Перед существительным нужно прилагательное — это формат словообразования (задания 25–29)."
+  },
+  { q: "Выбери устойчивое сочетание: «The exam <em>___</em> place in June.»",
+    o: ["makes", "gives", "takes", "does"], c: 2,
+    n: "«Take place» — устойчивое сочетание; лексическая сочетаемость проверяется в заданиях 32–38."
+  },
+  { q: "The task <em>___</em> by all students tomorrow.",
+    o: ["will be done", "will do", "is done", "done"], c: 0,
+    n: "Пассив с «by» в будущем времени: will be + done. Пассив — частая тема грамматической части."
+  },
+  { q: "Как выглядит задание 3 устной части по действующей демоверсии ФИПИ?",
+    o: ["Чтение текста вслух", "Четыре вопроса по рекламному объявлению", "Диалог-интервью: ответы на пять вопросов интервьюера", "Сравнение двух фотографий"], c: 2,
+    n: "Задание 3 — условный диалог-интервью: экзаменуемый отвечает на 5 вопросов интервьюера (2–3 предложения на каждый)."
+  }
+];
+
+const VERDICTS = [
+  { min: 5, t: "Отличная база: время готовить устную часть и отрабатывать формат экзамена." },
+  { min: 4, t: "Хороший уровень: база есть, слабые места можно закрыть за несколько месяцев регулярных занятий." },
+  { min: 3, t: "Средний уровень: база есть, но отдельные темы требуют системной отработки." },
+  { min: 0, t: "Сразу с нуля за один месяц не подготовиться, но за год до экзамена стартовать вполне реально." }
+];
+
+function track(goal, params){
+  try { if (window.parent && window.parent.ym) window.parent.ym(COUNTER_ID, 'reachGoal', goal, params); } catch(e){}
+}
+
+const $ = function(id){ return document.getElementById(id); };
+let step = 0, answered = 0, correctCount = 0;
+
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){ $(s).classList.add("hide"); });
+  $(id).classList.remove("hide");
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[step];
+  $("bar").style.width = Math.round((step / QUESTIONS.length) * 100) + "%";
+  $("qtext").innerHTML = (step + 1) + " из " + QUESTIONS.length + ". " + item.q;
+  $("note").classList.add("hide");
+  $("next-btn").classList.add("hide");
+  const box = $("opts");
+  box.innerHTML = "";
+  item.o.forEach(function(text, i){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = text;
+    b.addEventListener("click", function(){ answer(i, b); });
+    box.appendChild(b);
+  });
+}
+
+function answer(i, btn){
+  const item = QUESTIONS[step];
+  const buttons = $("opts").querySelectorAll(".opt");
+  buttons.forEach(function(b){ b.disabled = true; });
+  buttons[item.c].classList.add("correct");
+  if (i !== item.c) btn.classList.add("wrong"); else correctCount++;
+  $("note").textContent = item.n;
+  $("note").classList.remove("hide");
+  answered++;
+  const last = answered === QUESTIONS.length;
+  $("next-btn").textContent = last ? "Показать результат →" : "Дальше →";
+  $("next-btn").classList.remove("hide");
+}
+
+function renderResult(){
+  $("bar").style.width = "100%";
+  $("score").textContent = correctCount + " из " + QUESTIONS.length;
+  let verdict = VERDICTS[VERDICTS.length - 1].t;
+  for (let k = 0; k < VERDICTS.length; k++){
+    if (correctCount >= VERDICTS[k].min){ verdict = VERDICTS[k].t; break; }
+  }
+  $("verdict").textContent = verdict;
+  const cta = $("cta");
+  cta.href = AFFILIATE_URL;
+  cta.textContent = CTA_TEXT;
+  cta.onclick = function(){
+    track("offer_click");
+    track("offer_avoskul");
+  };
+  show("screen-result");
+  track("quiz_finish", { score: correctCount });
+}
+
+$("start-btn").addEventListener("click", function(){
+  step = 0; answered = 0; correctCount = 0;
+  show("screen-quiz");
+  renderQuestion();
+  track("quiz_start");
+});
+$("next-btn").addEventListener("click", function(){
+  if (answered === QUESTIONS.length){ renderResult(); return; }
+  step++; renderQuestion();
+});
+$("retry-btn").addEventListener("click", function(){
+  step = 0; answered = 0; correctCount = 0;
+  show("screen-quiz");
+  renderQuestion();
+  track("quiz_start");
+});
+
+// Применяем настройки к первому экрану и кнопке результата
+$("cta").href = AFFILIATE_URL;
+$("cta").textContent = CTA_TEXT;
+</script>
+</body>
+</html>
