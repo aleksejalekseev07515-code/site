@@ -4,33 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="mitgo-verification" content="1eeb53d8-e516-4f57-9f17-658a460ccbf9" />
-<title>Мини-тест: английский для ЕГЭ</title>
+<title>Подбор школы: английский для ЕГЭ</title>
 <style>
-  :root{--acc:#2f6fed;--dark:#1c2333;--muted:#5b6577;--bg:#f6f8fb;--card:#ffffff;--ok:#1d9a6c;--bad:#c0392b;}
+  :root{--acc:#2f6fed;--dark:#1c2333;--muted:#5b6577;--bg:#f6f8fb;--card:#ffffff;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.45;font-size:15px;padding:8px 12px}
   .box{max-width:680px;margin:0 auto;background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
   .badge{display:inline-block;background:#e8effd;color:var(--acc);border-radius:16px;padding:3px 12px;font-size:12px;font-weight:600;margin-bottom:6px}
   h1{font-size:20px;margin-bottom:4px}
   .lead{color:var(--muted);font-size:13px;margin-bottom:8px}
-  .progress{height:6px;background:#e6ebf3;border-radius:3px;overflow:hidden;margin-bottom:10px}
-  .progress i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .25s}
-  .qtext{font-size:16px;font-weight:600;margin-bottom:8px}
-  .qtext em{color:var(--muted);font-style:normal;font-weight:400}
   .opt{display:block;width:100%;text-align:left;background:#f4f7fc;border:2px solid #e2e8f2;color:var(--dark);
        border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:7px;cursor:pointer;font-family:inherit}
   .opt:hover{border-color:var(--acc)}
-  .opt:disabled{cursor:default}
-  .opt.correct{border-color:var(--ok);background:#e9f7f1;color:#14644a;font-weight:600}
-  .opt.wrong{border-color:var(--bad);background:#fbeceb}
-  .note{font-size:12px;color:var(--muted);background:#eef1f6;border-radius:8px;padding:8px 11px;margin:8px 0 10px}
-  .next,.cta,.retry{display:inline-block;border:none;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:600;
+  .cta,.retry{display:inline-block;border:none;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:600;
        cursor:pointer;font-family:inherit;text-decoration:none;text-align:center}
-  .next{background:#e8effd;color:var(--acc)}
   .cta{background:var(--acc);color:#fff;display:block;width:100%}
   .cta:hover{filter:brightness(1.08)}
   .retry{background:transparent;color:var(--muted);border:1px solid #d5dce6;margin-top:8px}
-  .score{font-size:26px;font-weight:700;margin:4px 0 2px}
   .verdict{color:var(--muted);font-size:13px;margin-bottom:10px}
   .fine{font-size:11px;color:var(--muted);margin-top:8px;text-align:center}
   .hide{display:none}
@@ -38,20 +28,12 @@
 </head>
 <body>
 <div class="box">
-  <span class="badge">Мини-тест · 5 вопросов · ~2 минуты</span>
+  <span class="badge">Подбор школы · 1 вопрос · ~1 минута</span>
 
   <div id="screen-start">
-    <h1>Узнай свой стартовый балл на ЕГЭ за 2 минуты</h1>
-    <p class="lead">Пять вопросов из реальных форматов ЕГЭ — и ты увидишь, на какой балл готовишься прямо сейчас. В конце выберешь свой профиль — и покажем школу с бесплатным первым шагом под твою цель. Без регистрации и ввода данных.</p>
-    <button class="cta" id="start-btn" type="button">Пройти тест за 2 минуты →</button>
-  </div>
-
-  <div id="screen-quiz" class="hide">
-    <div class="progress"><i id="bar"></i></div>
-    <p class="qtext" id="qtext"></p>
-    <div id="opts"></div>
-    <p class="note hide" id="note"></p>
-    <button class="next hide" id="next-btn" type="button">Дальше →</button>
+    <h1>Узнай, какая школа подойдёт тебе для подготовки к ЕГЭ</h1>
+    <p class="lead">Один короткий вопрос — и покажем школу с бесплатным первым шагом под твою цель: вводный урок, пробный ЕГЭ или материалы для старта. Без регистрации и ввода данных.</p>
+    <button class="cta" id="start-btn" type="button">Подобрать школу за 1 минуту →</button>
   </div>
 
   <div id="screen-profile" class="hide">
@@ -61,65 +43,40 @@
   </div>
 
   <div id="screen-result" class="hide">
-    <h1>Твой результат</h1>
-    <p class="score" id="score"></p>
+    <h1>Твоя школа</h1>
     <span class="badge" id="pbadge"></span>
     <p class="verdict" id="verdict"></p>
     <a class="cta" id="cta" href="#" target="_blank" rel="nofollow noopener"></a>
     <p class="fine">Кнопка ведёт на сайт школы по партнёрской ссылке.</p>
-    <button class="retry" id="retry-btn" type="button">Пройти тест ещё раз</button>
+    <button class="retry" id="retry-btn" type="button">Пройти ещё раз</button>
   </div>
 </div>
 
 <script>
 // ================== НАСТРОЙКИ ==================
-// Профили: 6-м шагом теста пользователь сам выбирает профиль (renderProfile),
-// на экране результата показываются текст и кнопка выбранного профиля.
+// Профили показываются как единственный вопрос квиза; результат = выбранный профиль.
 // offer — имя цели Метрики: при клике отправляются offer_click и offer_<offer>.
 const COUNTER_ID = 114805940;
 // ===============================================
 
-const QUESTIONS = [
-  { q: "Выбери правильную форму глагола: «She <em>___</em> English since 2026» (Она изучает английский с 2026 года).",
-    o: ["is studying", "has been studying", "studies", "was studying"], c: 1,
-    n: "Это типичный пункт грамматической части (задания 19–20). Такие шаблоны отрабатываются за несколько занятий — и эти баллы ты забираешь на автомате."
-  },
-  { q: "Заполни пропуск словом из SUCCESS: «It was a very <em>___</em> solution» (Это было очень удачное решение).",
-    o: ["success", "successful", "succeeded", "successfully"], c: 1,
-    n: "Словообразование (задания 25–29) — один из самых «доходных» разделов: понятный шаблон, который легко натаскать в школе за пару недель."
-  },
-  { q: "Выбери устойчивое сочетание: «The exam <em>___</em> place in June» (Экзамен ___ в июне).",
-    o: ["makes", "gives", "takes", "does"], c: 2,
-    n: "«Take place» — устойчивое сочетание из лексической части (задания 32–38). Школы дают готовый набор таких конструкций — без зубрёжки словарей."
-  },
-  { q: "Выбери правильную форму: «The task <em>___</em> by all students tomorrow» (Задание ___ всеми учениками завтра).",
-    o: ["will be done", "will do", "is done", "done"], c: 0,
-    n: "Пассив в будущем — частый пункт грамматической части. Шаблон will be + done закрывается за одно-два занятия с преподавателем."
-  },
-  { q: "Как выглядит задание 3 устной части по действующей демоверсии ФИПИ?",
-    o: ["Чтение текста вслух", "Четыре вопроса по рекламному объявлению", "Диалог-интервью: ответы на пять вопросов интервьюера", "Сравнение двух фотографий"], c: 2,
-    n: "Верно: задание 3 — диалог-интервью по демоверсии ФИПИ. Говорение — это до 20 баллов экзамена, и именно устную часть школы отрабатывают живыми диалогами с преподавателем."
-  }
-];
-
 const PROFILES = [
-  { min: 5, label: "Цель 90+", school: "100балльный репетитор", offer: "100points",
+  { label: "Цель 90+", school: "100балльный репетитор", offer: "100points",
     t: "Для 90+ нужна не общая подготовка, а работа с баллами в каждой части. Консультация поможет подобрать курс под твою цель.",
     url: "https://trk.ppdu.ru/click?uid=377358&oid=2402&erid=2SDnjd5ZE7M",
     btn: "Получить бесплатную консультацию →" },
-  { min: 4, label: "Группа и система", school: "Фоксфорд", offer: "foxford",
+  { label: "Группа и система", school: "Фоксфорд", offer: "foxford",
     t: "Тебе нужен режим и проверка заданий, иначе подготовка откладывается. Вводный урок с репетитором бесплатный.",
     url: "https://kursy-tut.ru/2803277?erid=2bL9aMPo2e4BA5qnNJQnv7dzBG",
     btn: "Попробовать бесплатный урок →" },
-  { min: 3, label: "Проверить формат", school: "Учёба.ру", offer: "ucheba",
+  { label: "Проверить формат", school: "Учёба.ру", offer: "ucheba",
     t: "Лучший старт для тебя — пробный ЕГЭ. Ты увидишь баллы по частям экзамена и поймёшь, куда вкладывать время.",
     url: "https://kursy-tut.ru/2796023?erid=2bL9aMPo2e4BA5qnNJQK3unFSA",
     btn: "Пройти пробный ЕГЭ бесплатно →" },
-  { min: 2, label: "Один на один", school: "Skyeng", offer: "skyeng",
+  { label: "Один на один", school: "Skyeng", offer: "skyeng",
     t: "Тебе подойдёт личный преподаватель. Он закроет именно твои слабые места, а не всю программу подряд. Бесплатный вводный урок: диагностика и персональный план.",
     url: "https://trk.ppdu.ru/click?uid=377358&oid=1348&erid=2SDnjd453eC",
     btn: "Занять место на вводный урок →" },
-  { min: 0, label: "Присматриваюсь", school: "ЕГЭLAND", offer: "egelend",
+  { label: "Присматриваюсь", school: "ЕГЭLAND", offer: "egelend",
     t: "Начни с бесплатных материалов, а потом решай, нужен ли тебе курс.",
     url: "https://ihclick.ru/?p=334209&o=334479&idp=343612&erid=2VfnxwWxNxp",
     btn: "Получить материалы →" }
@@ -130,49 +87,13 @@ function track(goal, params){
 }
 
 const $ = function(id){ return document.getElementById(id); };
-let step = 0, answered = 0, correctCount = 0;
 
 function show(id){
-  ["screen-start","screen-quiz","screen-profile","screen-result"].forEach(function(s){ $(s).classList.add("hide"); });
+  ["screen-start","screen-profile","screen-result"].forEach(function(s){ $(s).classList.add("hide"); });
   $(id).classList.remove("hide");
 }
 
-function renderQuestion(){
-  const item = QUESTIONS[step];
-  $("bar").style.width = Math.round((step / QUESTIONS.length) * 100) + "%";
-  $("qtext").innerHTML = (step + 1) + " из " + QUESTIONS.length + ". " + item.q;
-  $("note").classList.add("hide");
-  $("next-btn").classList.add("hide");
-  const box = $("opts");
-  box.innerHTML = "";
-  item.o.forEach(function(text, i){
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "opt";
-    b.textContent = text;
-    b.addEventListener("click", function(){ answer(i, b); });
-    box.appendChild(b);
-  });
-}
-
-function answer(i, btn){
-  const item = QUESTIONS[step];
-  const buttons = $("opts").querySelectorAll(".opt");
-  buttons.forEach(function(b){ b.disabled = true; });
-  buttons[item.c].classList.add("correct");
-  if (i !== item.c) btn.classList.add("wrong"); else correctCount++;
-  $("note").textContent = item.n;
-  $("note").classList.remove("hide");
-  answered++;
-  const last = answered === QUESTIONS.length;
-  $("next-btn").textContent = last ? "Дальше →" : "Дальше →";
-  $("next-btn").classList.remove("hide");
-}
-
-let chosenProfile = null;
-
 function renderProfile(){
-  $("bar").style.width = "100%";
   const box = $("popts");
   box.innerHTML = "";
   PROFILES.forEach(function(p){
@@ -180,16 +101,13 @@ function renderProfile(){
     b.type = "button";
     b.className = "opt";
     b.textContent = p.label;
-    b.addEventListener("click", function(){ chosenProfile = p; renderResult(); });
+    b.addEventListener("click", function(){ renderResult(p); });
     box.appendChild(b);
   });
   show("screen-profile");
 }
 
-function renderResult(){
-  $("bar").style.width = "100%";
-  $("score").textContent = correctCount + " из " + QUESTIONS.length;
-  const prof = chosenProfile || PROFILES[PROFILES.length - 1];
+function renderResult(prof){
   $("pbadge").textContent = "Твой профиль: " + prof.label + " — " + prof.school;
   $("verdict").textContent = prof.t;
   const cta = $("cta");
@@ -200,26 +118,18 @@ function renderResult(){
     track("offer_" + prof.offer);
   };
   show("screen-result");
-  track("quiz_finish", { score: correctCount, profile: prof.label });
+  track("quiz_finish", { profile: prof.label });
 }
 
 $("start-btn").addEventListener("click", function(){
-  step = 0; answered = 0; correctCount = 0; chosenProfile = null;
-  show("screen-quiz");
-  renderQuestion();
+  show("screen-profile");
   track("quiz_start");
-});
-$("next-btn").addEventListener("click", function(){
-  if (answered === QUESTIONS.length){ renderProfile(); return; }
-  step++; renderQuestion();
 });
 $("retry-btn").addEventListener("click", function(){
-  step = 0; answered = 0; correctCount = 0; chosenProfile = null;
-  show("screen-quiz");
-  renderQuestion();
-  track("quiz_start");
+  renderProfile();
 });
 
+renderProfile();
 </script>
 </body>
 </html>
