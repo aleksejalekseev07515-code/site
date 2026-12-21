@@ -57,6 +57,7 @@
   <div id="screen-result" class="hide">
     <h1>Твой результат</h1>
     <p class="score" id="score"></p>
+    <span class="badge" id="pbadge"></span>
     <p class="verdict" id="verdict"></p>
     <a class="cta" id="cta" href="#" target="_blank" rel="nofollow noopener"></a>
     <p class="fine">Кнопка ведёт на сайт школы по партнёрской ссылке.</p>
@@ -66,12 +67,9 @@
 
 <script>
 // ================== НАСТРОЙКИ ==================
-// AFFILIATE_URL — партнёрская ссылка оффера (сейчас: AV@SCHOOL / Авоскул, deeplink САЛИД с erid).
-// Замени на Skyeng или другой оффер при необходимости — править нужно только эту строку.
-const AFFILIATE_URL = "https://kursy-tut.ru/2796030?erid=2bL9aMPo2e4BA5qnNJQK3unFWX";
-// CTA_TEXT — текст кнопки под целевое действие оффера.
-const CTA_TEXT = "Записаться на бесплатный вводный урок";
-// Счётчик Метрики родительской страницы (same-origin iframe) — не менять.
+// Профили: после теста показываем рекомендацию школы по набранным баллам
+// (профиль выбирается сверху вниз — первый, у которого score >= min).
+// offer — имя цели Метрики: при клике отправляются offer_click и offer_<offer>.
 const COUNTER_ID = 114805940;
 // ===============================================
 
@@ -98,11 +96,27 @@ const QUESTIONS = [
   }
 ];
 
-const VERDICTS = [
-  { min: 5, t: "Ты уже на уровне уверенного сдающего — осталось довести формат экзамена до автоматизма. Самый быстрый способ не потерять набранные темпы — бесплатный вводный урок ниже: за одно занятие составят личный план на оставшиеся месяцы." },
-  { min: 4, t: "Хорошая база: слабые места закрываются за несколько месяцев регулярных занятий. Бесплатный вводный урок ниже покажет твой реальный уровень и конкретный план роста к экзамену." },
-  { min: 3, t: "Средний уровень — и это нормально: системная программа выравнивает пробелы за счёт регулярных занятий. Нажми кнопку ниже — бесплатный вводный урок покажет, сколько занятий нужно именно тебе." },
-  { min: 0, t: "До экзамена около полугода — стартовать сейчас вполне реально: при занятиях 3–4 раза в неделю программы школ выводят и с нуля. Первый шаг — бесплатный вводный урок ниже: там оценят уровень и составят план до экзамена." }
+const PROFILES = [
+  { min: 5, label: "Цель 90+", school: "100балльный репетитор", offer: "100points",
+    t: "Для 90+ нужна не общая подготовка, а работа с баллами в каждой части. Консультация поможет подобрать курс под твою цель.",
+    url: "https://trk.ppdu.ru/click?uid=377358&oid=2402&erid=2SDnjd5ZE7M",
+    btn: "Получить бесплатную консультацию →" },
+  { min: 4, label: "Группа и система", school: "Фоксфорд", offer: "foxford",
+    t: "Тебе нужен режим и проверка заданий, иначе подготовка откладывается. Вводный урок с репетитором бесплатный.",
+    url: "https://kursy-tut.ru/2803277?erid=2bL9aMPo2e4BA5qnNJQnv7dzBG",
+    btn: "Попробовать бесплатный урок →" },
+  { min: 3, label: "Проверить формат", school: "Учёба.ру", offer: "ucheba",
+    t: "Лучший старт для тебя — пробный ЕГЭ. Ты увидишь баллы по частям экзамена и поймёшь, куда вкладывать время.",
+    url: "https://kursy-tut.ru/2796023?erid=2bL9aMPo2e4BA5qnNJQK3unFSA",
+    btn: "Пройти пробный ЕГЭ бесплатно →" },
+  { min: 2, label: "Один на один", school: "Skyeng", offer: "skyeng",
+    t: "Тебе подойдёт личный преподаватель. Он закроет именно твои слабые места, а не всю программу подряд. Бесплатный вводный урок: диагностика и персональный план.",
+    url: "https://trk.ppdu.ru/click?uid=377358&oid=1348&erid=2SDnjd453eC",
+    btn: "Занять место на вводный урок →" },
+  { min: 0, label: "Присматриваюсь", school: "ЕГЭLAND", offer: "egelend",
+    t: "Начни с бесплатных материалов, а потом решай, нужен ли тебе курс.",
+    url: "https://ihclick.ru/?p=334209&o=334479&idp=343612&erid=2VfnxwWxNxp",
+    btn: "Получить материалы →" }
 ];
 
 function track(goal, params){
@@ -152,17 +166,18 @@ function answer(i, btn){
 function renderResult(){
   $("bar").style.width = "100%";
   $("score").textContent = correctCount + " из " + QUESTIONS.length;
-  let verdict = VERDICTS[VERDICTS.length - 1].t;
-  for (let k = 0; k < VERDICTS.length; k++){
-    if (correctCount >= VERDICTS[k].min){ verdict = VERDICTS[k].t; break; }
+  let prof = PROFILES[PROFILES.length - 1];
+  for (let k = 0; k < PROFILES.length; k++){
+    if (correctCount >= PROFILES[k].min){ prof = PROFILES[k]; break; }
   }
-  $("verdict").textContent = verdict;
+  $("pbadge").textContent = "Твой профиль: " + prof.label + " — " + prof.school;
+  $("verdict").textContent = prof.t;
   const cta = $("cta");
-  cta.href = AFFILIATE_URL;
-  cta.textContent = CTA_TEXT;
+  cta.href = prof.url;
+  cta.textContent = prof.btn;
   cta.onclick = function(){
     track("offer_click");
-    track("offer_avoskul");
+    track("offer_" + prof.offer);
   };
   show("screen-result");
   track("quiz_finish", { score: correctCount });
@@ -185,9 +200,6 @@ $("retry-btn").addEventListener("click", function(){
   track("quiz_start");
 });
 
-// Применяем настройки к первому экрану и кнопке результата
-$("cta").href = AFFILIATE_URL;
-$("cta").textContent = CTA_TEXT;
 </script>
 </body>
 </html>
