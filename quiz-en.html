@@ -42,7 +42,7 @@
 
   <div id="screen-start">
     <h1>Узнай свой стартовый балл на ЕГЭ за 2 минуты</h1>
-    <p class="lead">Пять вопросов из реальных форматов ЕГЭ — и ты увидишь, на какой балл готовишься прямо сейчас, а чего не хватает до 80+. В конце — бесплатный вводный урок с репетитором: за одно занятие составят личный план до экзамена. Без регистрации и ввода данных.</p>
+    <p class="lead">Пять вопросов из реальных форматов ЕГЭ — и ты увидишь, на какой балл готовишься прямо сейчас. В конце выберешь свой профиль — и покажем школу с бесплатным первым шагом под твою цель. Без регистрации и ввода данных.</p>
     <button class="cta" id="start-btn" type="button">Пройти тест за 2 минуты →</button>
   </div>
 
@@ -52,6 +52,12 @@
     <div id="opts"></div>
     <p class="note hide" id="note"></p>
     <button class="next hide" id="next-btn" type="button">Дальше →</button>
+  </div>
+
+  <div id="screen-profile" class="hide">
+    <h1>Какой формат тебе ближе?</h1>
+    <p class="lead">Выбери вариант — покажем школу под твою цель.</p>
+    <div id="popts"></div>
   </div>
 
   <div id="screen-result" class="hide">
@@ -67,8 +73,8 @@
 
 <script>
 // ================== НАСТРОЙКИ ==================
-// Профили: после теста показываем рекомендацию школы по набранным баллам
-// (профиль выбирается сверху вниз — первый, у которого score >= min).
+// Профили: 6-м шагом теста пользователь сам выбирает профиль (renderProfile),
+// на экране результата показываются текст и кнопка выбранного профиля.
 // offer — имя цели Метрики: при клике отправляются offer_click и offer_<offer>.
 const COUNTER_ID = 114805940;
 // ===============================================
@@ -127,7 +133,7 @@ const $ = function(id){ return document.getElementById(id); };
 let step = 0, answered = 0, correctCount = 0;
 
 function show(id){
-  ["screen-start","screen-quiz","screen-result"].forEach(function(s){ $(s).classList.add("hide"); });
+  ["screen-start","screen-quiz","screen-profile","screen-result"].forEach(function(s){ $(s).classList.add("hide"); });
   $(id).classList.remove("hide");
 }
 
@@ -159,17 +165,31 @@ function answer(i, btn){
   $("note").classList.remove("hide");
   answered++;
   const last = answered === QUESTIONS.length;
-  $("next-btn").textContent = last ? "Показать результат →" : "Дальше →";
+  $("next-btn").textContent = last ? "Дальше →" : "Дальше →";
   $("next-btn").classList.remove("hide");
+}
+
+let chosenProfile = null;
+
+function renderProfile(){
+  $("bar").style.width = "100%";
+  const box = $("popts");
+  box.innerHTML = "";
+  PROFILES.forEach(function(p){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = p.label;
+    b.addEventListener("click", function(){ chosenProfile = p; renderResult(); });
+    box.appendChild(b);
+  });
+  show("screen-profile");
 }
 
 function renderResult(){
   $("bar").style.width = "100%";
   $("score").textContent = correctCount + " из " + QUESTIONS.length;
-  let prof = PROFILES[PROFILES.length - 1];
-  for (let k = 0; k < PROFILES.length; k++){
-    if (correctCount >= PROFILES[k].min){ prof = PROFILES[k]; break; }
-  }
+  const prof = chosenProfile || PROFILES[PROFILES.length - 1];
   $("pbadge").textContent = "Твой профиль: " + prof.label + " — " + prof.school;
   $("verdict").textContent = prof.t;
   const cta = $("cta");
@@ -180,21 +200,21 @@ function renderResult(){
     track("offer_" + prof.offer);
   };
   show("screen-result");
-  track("quiz_finish", { score: correctCount });
+  track("quiz_finish", { score: correctCount, profile: prof.label });
 }
 
 $("start-btn").addEventListener("click", function(){
-  step = 0; answered = 0; correctCount = 0;
+  step = 0; answered = 0; correctCount = 0; chosenProfile = null;
   show("screen-quiz");
   renderQuestion();
   track("quiz_start");
 });
 $("next-btn").addEventListener("click", function(){
-  if (answered === QUESTIONS.length){ renderResult(); return; }
+  if (answered === QUESTIONS.length){ renderProfile(); return; }
   step++; renderQuestion();
 });
 $("retry-btn").addEventListener("click", function(){
-  step = 0; answered = 0; correctCount = 0;
+  step = 0; answered = 0; correctCount = 0; chosenProfile = null;
   show("screen-quiz");
   renderQuestion();
   track("quiz_start");
