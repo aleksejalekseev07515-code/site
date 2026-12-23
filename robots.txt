@@ -1,4 +1,8 @@
 User-agent: *
+Disallow: /admin
+Disallow: /login
 Allow: /
+
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid
 
 Sitemap: https://alexdir.ru/sitemap.xml

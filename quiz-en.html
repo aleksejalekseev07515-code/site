@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
+<!DOCTYPE html><html lang="ru"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="mitgo-verification" content="1eeb53d8-e516-4f57-9f17-658a460ccbf9" />
+<meta name="mitgo-verification" content="1eeb53d8-e516-4f57-9f17-658a460ccbf9">
 <title>Подбор школы: английский для ЕГЭ</title>
 <style>
   :root{--acc:#2f6fed;--dark:#1c2333;--muted:#5b6577;--bg:#f6f8fb;--card:#ffffff;}
@@ -30,16 +28,16 @@
 <div class="box">
   <span class="badge">Подбор школы · 1 вопрос · ~1 минута</span>
 
-  <div id="screen-start">
+  <div id="screen-start" class="hide">
     <h1>Узнай, какая школа подойдёт тебе для подготовки к ЕГЭ</h1>
     <p class="lead">Один короткий вопрос — и покажем школу с бесплатным первым шагом под твою цель: вводный урок, пробный ЕГЭ или материалы для старта. Без регистрации и ввода данных.</p>
     <button class="cta" id="start-btn" type="button">Подобрать школу за 1 минуту →</button>
   </div>
 
-  <div id="screen-profile" class="hide">
+  <div id="screen-profile" class="">
     <h1>Какой формат тебе ближе?</h1>
     <p class="lead">Выбери вариант — покажем школу под твою цель.</p>
-    <div id="popts"></div>
+    <div id="popts"><button type="button" class="opt">Цель 90+</button><button type="button" class="opt">Группа и система</button><button type="button" class="opt">Проверить формат</button><button type="button" class="opt">Один на один</button><button type="button" class="opt">Рекомендуем</button></div>
   </div>
 
   <div id="screen-result" class="hide">
@@ -130,6 +128,7 @@ $("retry-btn").addEventListener("click", function(){
 });
 
 renderProfile();
+  track("quiz_start");
 </script>
-</body>
-</html>
+
+</body></html>
