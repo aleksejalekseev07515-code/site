@@ -34,7 +34,7 @@
     <button class="cta" id="start-btn" type="button">Подобрать школу за 1 минуту →</button>
   </div>
 
-  <div id="screen-profile" class="">
+  <div id="screen-profile" class="hide">
     <h1>Какой формат тебе ближе?</h1>
     <p class="lead">Осталось полминуты: выбери вариант — и покажем лучший бесплатный старт.</p>
     <div id="popts"><button type="button" class="opt">Цель 90+</button><button type="button" class="opt">Группа и система</button><button type="button" class="opt">Проверить формат</button><button type="button" class="opt">Один на один</button><button type="button" class="opt">Рекомендуем</button></div>
@@ -102,7 +102,6 @@ function renderProfile(){
     b.addEventListener("click", function(){ renderResult(p); });
     box.appendChild(b);
   });
-  show("screen-profile");
 }
 
 function renderResult(prof){
@@ -120,11 +119,13 @@ function renderResult(prof){
 }
 
 $("start-btn").addEventListener("click", function(){
+  renderProfile();
   show("screen-profile");
   track("quiz_start");
 });
 $("retry-btn").addEventListener("click", function(){
   renderProfile();
+  show("screen-profile");
 });
 
 renderProfile();
