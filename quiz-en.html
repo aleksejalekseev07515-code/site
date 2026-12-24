@@ -28,7 +28,7 @@
 <div class="box">
   <span class="badge">Подбор школы · 1 вопрос · ~1 минута</span>
 
-  <div id="screen-start" class="hide">
+  <div id="screen-start">
     <h1>Узнай, какая школа подойдёт тебе для подготовки к ЕГЭ</h1>
     <p class="lead">Один короткий вопрос — и покажем школу с бесплатным первым шагом под твою цель: вводный урок, пробный ЕГЭ или материалы для старта. Без регистрации и ввода данных.</p>
     <button class="cta" id="start-btn" type="button">Подобрать школу за 1 минуту →</button>
@@ -36,7 +36,7 @@
 
   <div id="screen-profile" class="">
     <h1>Какой формат тебе ближе?</h1>
-    <p class="lead">Выбери вариант — покажем школу под твою цель.</p>
+    <p class="lead">Осталось полминуты: выбери вариант — и покажем лучший бесплатный старт.</p>
     <div id="popts"><button type="button" class="opt">Цель 90+</button><button type="button" class="opt">Группа и система</button><button type="button" class="opt">Проверить формат</button><button type="button" class="opt">Один на один</button><button type="button" class="opt">Рекомендуем</button></div>
   </div>
 
@@ -128,7 +128,6 @@ $("retry-btn").addEventListener("click", function(){
 });
 
 renderProfile();
-  track("quiz_start");
 </script>
 
 </body></html>
