@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /admin
 Disallow: /login
+Disallow: /quiz-en.html
 Allow: /
 
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid
