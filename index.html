@@ -67,6 +67,9 @@
   .stickybar .cta,.stickybar .ghost{font-size:13px;padding:6px 12px;white-space:nowrap}
   .stickybar .cta:hover{transform:none;filter:brightness(1.08)}
   .stickybar .ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;border-radius:9px;font-weight:600}
+  .zayavka-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .zayavka-form input{flex:1 1 220px;min-width:180px;padding:11px 14px;border:1px solid #d7deea;border-radius:9px;font-size:16px;font-family:inherit}
+  .zayavka-form input:focus{outline:2px solid var(--acc);border-color:transparent}
   @media(max-width:640px){header{padding:32px 0 24px}section{padding:26px 0}.cta{white-space:normal}
     .hero-wrap{margin-top:14px;border-radius:14px}
     .hero-wrap img{max-height:230px;object-fit:cover;width:100%}
@@ -163,6 +166,19 @@
       <li><b>ЕГЭLAND:</b> 250 000+ обученных учеников, курсы с записями до экзамена.</li>
       <li><b>Skyeng:</b> персональная программа и личный кабинет с материалами.</li>
     </ul>
+  </div>
+</section>
+
+<!-- БЛОК 1.5: заявка на подбор (цель Метрики "Заявка отправлена", ID 739803015) -->
+<section class="wrap" id="zayavka">
+  <div class="info">
+    <h2>Оставь заявку на бесплатный подбор школы</h2>
+    <p style="color:var(--muted)">Напиши, как тебя зовут — сразу откроется персональный подбор из 5 школ с бесплатным стартом. Без звонков и рассылок.</p>
+    <form class="zayavka-form" action="/quiz-en.html?v=5" method="GET">
+      <input type="text" name="name" placeholder="Твоё имя" maxlength="40" autocomplete="given-name" aria-label="Твоё имя">
+      <button type="submit" class="cta big">Получить подбор &#8594;</button>
+    </form>
+    <p class="note">Мы не собираем и не храним контактные данные: форма сразу ведёт на мини-тест подбора.</p>
   </div>
 </section>
 
