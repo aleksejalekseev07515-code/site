@@ -15,6 +15,14 @@
   header h1{font-size:clamp(26px,5vw,40px);margin-bottom:12px}
   header p{opacity:.9;max-width:720px}
   .badge{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 14px;font-size:13px;margin-bottom:16px}
+  .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .facts span{background:rgba(255,255,255,.12);border-radius:16px;padding:4px 12px;font-size:13px}
+  .urgency{margin-top:14px;font-weight:700;font-size:17px;color:#ffd76a}
+  .btnrow{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:9px 18px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .12s, box-shadow .12s}
+  .cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .cta.big{font-size:16px;padding:12px 24px;box-shadow:0 6px 24px rgba(47,111,237,.45)}
+  .cta.ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
   section{padding:36px 0}
   h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:18px}
   h3{font-size:18px;margin-bottom:8px}
@@ -28,10 +36,9 @@
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #edf0f5;vertical-align:top}
   th{background:#f0f3f9;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
   tr:last-child td{border-bottom:none}
+  tr:hover td{background:#f7faff}
   .school{font-weight:700}
-  .cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:9px 18px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap}
-  .cta:hover{filter:brightness(1.08)}
-  .cta.ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+  .free{display:inline-block;background:#e7f7ef;color:var(--ok);font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;margin-bottom:6px;letter-spacing:.02em}
   .note{font-size:12px;color:var(--muted);margin-top:10px}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
   .info{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
@@ -44,7 +51,14 @@
   footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center}
   .hero-img{display:block;width:100%;max-width:760px;height:auto;margin:20px auto 0;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
   .blockimg{width:100%;height:auto;border-radius:12px;margin-top:14px;box-shadow:0 4px 18px rgba(20,30,60,.10)}
-  @media(max-width:640px){header{padding:32px 0 28px}section{padding:26px 0}.cta{white-space:normal}}
+  /* Липкий CTA-бар внизу экрана: появляется после скролла */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(28,35,51,.97);color:#fff;padding:10px 14px;display:none;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+  .stickybar.show{display:block}
+  .stickybar .inner{max-width:1080px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .stickybar .txt{font-size:13px;opacity:.85;flex:1 1 180px}
+  .stickybar .cta,.stickybar .ghost{flex:0 1 auto;text-align:center}
+  .stickybar .ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap}
+  @media(max-width:640px){header{padding:32px 0 28px}section{padding:26px 0}.cta{white-space:normal}.stickybar .cta,.stickybar .ghost{flex:1 1 140px}}
 </style>
 </head>
 <body>
@@ -54,10 +68,12 @@
     <span class="badge">Обзор 2027 · 5 школ · обновлено 26.12.2026</span>
     <h1>ЕГЭ по английскому 2027: сравни 5 онлайн-школ и выбери свою за 1 минуту</h1>
     <p>Цены, форматы и бесплатные пробные занятия в одной таблице. До основного периода ЕГЭ (с 1 июня) около 5 месяцев: на выбор школы стоит потратить минуту, а не месяц.</p>
-    <p style="margin-top:18px">
-      <a class="cta" href="/quiz-en.html?v=5" target="_blank" rel="noopener" style="font-size:16px;padding:12px 24px">Подобрать школу за 1 минуту →</a>
-      <a class="cta ghost" href="#compare" style="font-size:16px;padding:12px 24px">Смотреть сравнение ↓</a>
-    </p>
+    <div class="facts"><span>5 школ в сравнении</span><span>Бесплатный старт у каждой</span><span>Без регистрации</span><span>Честные расчёты цен</span></div>
+    <p class="urgency" id="days-left">Считаем дни до ЕГЭ…</p>
+    <div class="btnrow">
+      <a class="cta big quiz-link" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Подобрать школу за 1 минуту →</a>
+      <a class="cta big ghost" href="#compare">Смотреть сравнение ↓</a>
+    </div>
     <p class="note" style="color:rgba(255,255,255,.75)">Бесплатный старт у каждой школы: пробный урок, консультация или материалы.</p>
     <img src="hero.webp" alt="Онлайн-подготовка к ЕГЭ по английскому" class="hero-img" width="1280" height="768" fetchpriority="high" decoding="async">
   </div>
@@ -90,33 +106,33 @@
           <td class="school">Skyeng</td>
           <td>нужен личный преподаватель и программа под ваши слабые места</td>
           <td>Индивидуальные уроки от 1 090 ₽ за урок (≈ от 8 700 ₽/мес при 2 уроках в неделю, расчёт)</td>
-          <td>Бесплатный вводный урок.<br><a class="cta" href="https://trk.ppdu.ru/click?uid=377358&amp;oid=1348&amp;erid=2SDnjd453eC" data-offer="skyeng" rel="nofollow noopener">Записаться на вводный урок →</a></td>
+          <td><span class="free">Бесплатно</span><br>Вводный урок.<br><a class="cta" href="https://trk.ppdu.ru/click?uid=377358&amp;oid=1348&amp;erid=2SDnjd453eC" data-offer="skyeng" rel="nofollow noopener">Записаться на вводный урок →</a></td>
         </tr>
         <tr>
           <td class="school">100балльный репетитор</td>
           <td>цель 90+ и нужна подготовка блоками</td>
           <td>Курс блоками по ~4 недели, от 6 590 ₽ за блок (годовой курс = 6 блоков, ≈ от 39 500 ₽ за год, расчёт)</td>
-          <td>Бесплатная консультация по подбору курса.<br><a class="cta" href="https://trk.ppdu.ru/click?uid=377358&amp;oid=2402&amp;erid=2SDnjd5ZE7M" data-offer="100points" rel="nofollow noopener">Получить консультацию →</a></td>
+          <td><span class="free">Бесплатно</span><br>Консультация по подбору курса.<br><a class="cta" href="https://trk.ppdu.ru/click?uid=377358&amp;oid=2402&amp;erid=2SDnjd5ZE7M" data-offer="100points" rel="nofollow noopener">Получить консультацию →</a></td>
         </tr>
         <!-- Резервная ссылка 100балльного (Pampadu через trk.ppdu.ru, та же erid): https://trk.ppdu.ru/click/gr2myOlO?erid=2SDnjd5ZE7M — ведёт на ту же главную 100points.ru. Клик шлёт offer_click и offer_100points; цель offer_100points (735644066) создана 20.12 — события считаются. -->
         <tr>
           <td class="school">Фоксфорд</td>
           <td>нужны режим, группа и проверка второй части экспертами</td>
           <td>Групповые курсы + репетиторы. От 4 020 ₽/мес; годовой курс от 27 600 ₽ (≈ 2 300 ₽/мес при оплате за год)</td>
-          <td>Бесплатный вводный урок с репетитором.<br><a class="cta" href="https://kursy-tut.ru/2803277?erid=2bL9aMPo2e4BA5qnNJQnv7dzBG" data-offer="foxford" rel="nofollow noopener">Попробовать урок →</a></td>
+          <td><span class="free">Бесплатно</span><br>Вводный урок с репетитором.<br><a class="cta" href="https://kursy-tut.ru/2803277?erid=2bL9aMPo2e4BA5qnNJQnv7dzBG" data-offer="foxford" rel="nofollow noopener">Попробовать урок →</a></td>
         </tr>
         <!-- Резервная ссылка Фоксфорда (САЛИД, оффер 33211, w=937560): https://kursy-tut.ru/?o=33211&w=937560&s=1&l=14&erid=2bL9aMPo2e4BA5qnNJQnv7dzBG — ведёт на тот же лендинг foxford.ru/catalog/learn-english, отличается только utm_term. Клик шлёт offer_click и offer_foxford; цель offer_foxford (735622489) создана 20.12 — события считаются. -->
         <tr>
           <td class="school">Учёба.ру</td>
           <td>хотите сначала увидеть свои баллы по частям экзамена</td>
           <td>Курсы подготовки к ЕГЭ/ОГЭ от 29 640 ₽ за год (≈ 2 500 ₽/мес, цена зависит от тарифа)</td>
-          <td>Бесплатный пробный ЕГЭ и демо-уроки.<br><a class="cta" href="https://kursy-tut.ru/2796023?erid=2bL9aMPo2e4BA5qnNJQK3unFSA" data-offer="ucheba">Пройти пробный ЕГЭ →</a></td>
+          <td><span class="free">Бесплатно</span><br>Пробный ЕГЭ и демо-уроки.<br><a class="cta" href="https://kursy-tut.ru/2796023?erid=2bL9aMPo2e4BA5qnNJQK3unFSA" data-offer="ucheba">Пройти пробный ЕГЭ →</a></td>
         </tr>
         <tr>
           <td class="school">ЕГЭLAND</td>
           <td>хотите начать бесплатно и без выбора тарифа</td>
           <td>Групповые курсы + личный наставник; цена в открытом доступе не указана</td>
-          <td>Бесплатные материалы (заявка в Telegram).<br><a class="cta" href="https://ihclick.ru/?p=334209&amp;o=334479&amp;idp=343612&amp;erid=2VfnxwWxNxp" data-offer="egelend" rel="nofollow noopener">Получить материалы →</a></td>
+          <td><span class="free">Бесплатно</span><br>Материалы (заявка в Telegram).<br><a class="cta" href="https://ihclick.ru/?p=334209&amp;o=334479&amp;idp=343612&amp;erid=2VfnxwWxNxp" data-offer="egelend" rel="nofollow noopener">Получить материалы →</a></td>
         </tr>
       </tbody>
     </table>
@@ -217,7 +233,7 @@
 <section class="wrap" id="quiz">
   <h2>Не хочется разбираться в таблице? Подберём школу за 1 минуту</h2>
   <p style="color:var(--muted);max-width:720px">Ответьте на короткие вопросы — без грамматики и оценок. В конце получите свой профиль, главную зону риска и бесплатный пробный урок.</p>
-  <p style="margin-top:16px"><a class="cta" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Пройти квиз →</a></p>
+  <div class="btnrow"><a class="cta big quiz-link" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Пройти квиз →</a></div>
   <iframe src="/quiz-en.html?v=5" width="100%" height="500" loading="lazy"
           style="border:0;max-width:680px;display:block;margin:24px auto 0"
           title="Мини-тест: английский для ЕГЭ"></iframe>
@@ -257,10 +273,10 @@
   <div class="info">
     <h2>До основного периода ЕГЭ около 5 месяцев. Начните с бесплатного урока</h2>
     <p style="color:var(--muted)">Пройдите квиз или выберите школу в таблице. Первый шаг у каждой школы бесплатный.</p>
-    <p style="margin-top:16px">
-      <a class="cta" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Подобрать школу за 1 минуту →</a>
-      <a class="cta ghost2" href="#compare" style="margin-left:8px">Вернуться к таблице ↑</a>
-    </p>
+    <div class="btnrow">
+      <a class="cta big quiz-link" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Подобрать школу за 1 минуту →</a>
+      <a class="cta big ghost2" href="#compare">Вернуться к таблице ↑</a>
+    </div>
   </div>
 </section>
 
@@ -277,6 +293,15 @@
     Реклама. ERID-маркировка вшита в ссылки офферов.
   </div>
 </footer>
+
+<!-- Липкий CTA-бар -->
+<div class="stickybar" id="stickybar" aria-hidden="true">
+  <div class="inner">
+    <span class="txt">До ЕГЭ <span id="sb-days">—</span>. Первый шаг — бесплатный.</span>
+    <a class="cta quiz-link" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Подобрать школу за 1 минуту →</a>
+    <a class="ghost" href="#compare">Сравнить ↓</a>
+  </div>
+</div>
 
 <script>
 // Трекинг кликов: сводная цель offer_click + отдельные цели по школам
@@ -295,6 +320,30 @@ document.querySelectorAll('a[href="#compare"]').forEach(function(a){
     if (typeof ym !== 'undefined') { ym(114805940,'reachGoal','cta_compare'); }
   });
 });
+// Клик по кнопкам перехода к квизу (цель cta_quiz — создать в Метрике как JS-событие)
+document.querySelectorAll('a.quiz-link').forEach(function(a){
+  a.addEventListener('click', function(){
+    if (typeof ym !== 'undefined') { ym(114805940,'reachGoal','cta_quiz'); }
+  });
+});
+// Счётчик дней до основного периода ЕГЭ (1 июня 2027)
+(function(){
+  function plural(n){ var m10=n%10,m100=n%100; if(m10===1&&m100!==11)return 'день'; if(m10>=2&&m10<=4&&(m100<12||m100>14))return 'дня'; return 'дней'; }
+  function update(){
+    var now=new Date(), ege=new Date(2027,5,1,0,0,0);
+    var d=Math.ceil((ege-now)/864e5);
+    var el=document.getElementById('days-left'), sb=document.getElementById('sb-days');
+    if(d>0){ if(el) el.textContent='До основного периода ЕГЭ: '+d+' '+plural(d)+'. Начать сегодня — бесплатно.'; if(sb) sb.textContent=d+' '+plural(d); }
+    else { if(el) el.textContent='Основной период ЕГЭ идёт — успей с бесплатным стартом!'; if(sb) sb.textContent='идёт'; }
+  }
+  update(); setInterval(update, 6*3600*1000);
+})();
+// Липкий бар: показать после 400px скролла
+(function(){
+  var bar=document.getElementById('stickybar');
+  function onScroll(){ if(window.scrollY>400){ bar.classList.add('show'); window.removeEventListener('scroll', onScroll);} }
+  window.addEventListener('scroll', onScroll, {passive:true});
+})();
 </script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
