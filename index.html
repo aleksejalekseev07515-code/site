@@ -51,14 +51,15 @@
   footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center}
   .hero-img{display:block;width:100%;max-width:760px;height:auto;margin:20px auto 0;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
   .blockimg{width:100%;height:auto;border-radius:12px;margin-top:14px;box-shadow:0 4px 18px rgba(20,30,60,.10)}
-  /* Липкий CTA-бар внизу экрана: появляется после скролла */
-  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(28,35,51,.97);color:#fff;padding:10px 14px;display:none;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
-  .stickybar.show{display:block}
-  .stickybar .inner{max-width:1080px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-  .stickybar .txt{font-size:13px;opacity:.85;flex:1 1 180px}
-  .stickybar .cta,.stickybar .ghost{flex:0 1 auto;text-align:center}
-  .stickybar .ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap}
-  @media(max-width:640px){header{padding:32px 0 28px}section{padding:26px 0}.cta{white-space:normal}.stickybar .cta,.stickybar .ghost{flex:1 1 140px}}
+  /* Липкий CTA-бар внизу экрана: виден сразу, компактный */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(28,35,51,.97);color:#fff;padding:6px 12px;box-shadow:0 -3px 14px rgba(0,0,0,.22)}
+  .stickybar .inner{max-width:1080px;margin:0 auto;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap}
+  .stickybar .txt{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stickybar .cta,.stickybar .ghost{font-size:13px;padding:6px 12px;white-space:nowrap}
+  .stickybar .cta:hover{transform:none;filter:brightness(1.08)}
+  .stickybar .ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;border-radius:9px;font-weight:600}
+  @media(max-width:640px){header{padding:32px 0 28px}section{padding:26px 0}.cta{white-space:normal}
+    .stickybar .txt{display:none}.stickybar .inner{gap:8px}.stickybar .cta,.stickybar .ghost{flex:1 1 auto;text-align:center;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -294,10 +295,10 @@
   </div>
 </footer>
 
-<!-- Липкий CTA-бар -->
-<div class="stickybar" id="stickybar" aria-hidden="true">
+<!-- Липкий CTA-бар: виден сразу -->
+<div class="stickybar" id="stickybar">
   <div class="inner">
-    <span class="txt">До ЕГЭ <span id="sb-days">—</span>. Первый шаг — бесплатный.</span>
+    <span class="txt">До ЕГЭ <span id="sb-days">—</span> · старт бесплатный</span>
     <a class="cta quiz-link" href="/quiz-en.html?v=5" target="_blank" rel="noopener">Подобрать школу за 1 минуту →</a>
     <a class="ghost" href="#compare">Сравнить ↓</a>
   </div>
@@ -337,12 +338,6 @@ document.querySelectorAll('a.quiz-link').forEach(function(a){
     else { if(el) el.textContent='Основной период ЕГЭ идёт — успей с бесплатным стартом!'; if(sb) sb.textContent='идёт'; }
   }
   update(); setInterval(update, 6*3600*1000);
-})();
-// Липкий бар: показать после 400px скролла
-(function(){
-  var bar=document.getElementById('stickybar');
-  function onScroll(){ if(window.scrollY>400){ bar.classList.add('show'); window.removeEventListener('scroll', onScroll);} }
-  window.addEventListener('scroll', onScroll, {passive:true});
 })();
 </script>
 <!-- Yandex.Metrika counter -->
