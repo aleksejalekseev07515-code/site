@@ -336,14 +336,19 @@
 </div>
 
 <script>
-// Трекинг кликов: сводная цель offer_click + отдельные цели по школам
+// Трекинг кликов: сводная цель offer_click + отдельные цели по школам.
+// Фикс недоучёта: при клике по внешней ссылке редирект обгоняет reachGoal,
+// поэтому переход откладывается на 200 мс после отправки событий.
+// Ctrl/Cmd/Shift+клик не перехватываем — браузер сам открывает новую вкладку.
 document.querySelectorAll('a[data-offer]').forEach(function(a){
-  a.addEventListener('click', function(){
-    if (typeof ym !== 'undefined') {
-      var offer = a.getAttribute('data-offer') || 'unknown';
-      ym(114805940,'reachGoal','offer_click');
-      ym(114805940,'reachGoal','offer_' + offer);
-    }
+  a.addEventListener('click', function(e){
+    if (typeof ym === 'undefined') return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var url = a.href;
+    ym(114805940,'reachGoal','offer_click');
+    ym(114805940,'reachGoal','offer_' + (a.getAttribute('data-offer') || 'unknown'));
+    e.preventDefault();
+    setTimeout(function(){ window.location.href = url; }, 200);
   });
 });
 // Клик по CTA-кнопкам перехода к сравнению
