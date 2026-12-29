@@ -91,7 +91,8 @@
       <img src="hero.webp" alt="Онлайн-подготовка к ЕГЭ по английскому: сравнение 5 школ" width="1280" height="768" fetchpriority="high" decoding="async">
       <span class="hero-tag">5 школ · цены · бесплатный старт</span>
     </div>
-    <p>Цены, форматы и бесплатные пробные занятия в одной таблице. До основного периода ЕГЭ (с 1 июня) около 5 месяцев: на выбор школы стоит потратить минуту, а не месяц.</p>
+    <p>Цены, форматы и бесплатные пробные занятия в одной таблице. До основного периода ЕГЭ (с 1 июня)
+ около 5 месяцев: на выбор школы стоит потратить минуту, а не месяц.</p>
     <div class="facts"><span>5 школ в сравнении</span><span>Бесплатный старт у каждой</span><span>Без регистрации</span><span>Честные расчёты цен</span></div>
     <p class="urgency" id="days-left">Считаем дни до ЕГЭ…</p>
     <p class="note" style="color:rgba(255,255,255,.75)">Бесплатный старт у каждой школы: пробный урок, консультация или материалы.</p>
@@ -300,6 +301,23 @@
   </details>
 </section>
 
+<!-- БЛОК 5.5: канал MAX + бот (воронка) -->
+<section class="wrap" id="max">
+  <h2>Разборы каждый вечер — в MAX</h2>
+  <div class="info">
+    <p>Канал <b>«Английский на ЕГЭ 2027»</b> — короткие разборы каждый вечер в 20:15: типичные ошибки, устная часть, шпаргалки по грамматике. А бот-помощник отвечает в личке по одному слову:</p>
+    <ul>
+      <li><b>ТАБЛИЦА</b> — сравнение 5 школ с ценами и пробными уроками + квиз подбора за 1 минуту;</li>
+      <li><b>ОГЭ</b> — с чего начать в 9 классе;</li>
+      <li><b>ЦЕНА</b> — сколько стоит подготовка.</li>
+    </ul>
+    <p style="margin-top:14px">
+      <a class="cta" href="https://max.ru/se13901389_bot?start=table" data-track="max_bot" target="_blank" rel="noopener">Написать боту «ТАБЛИЦА» →</a>
+      <a class="cta" href="https://max.ru/se13901389_biz" data-track="max_channel" target="_blank" rel="noopener" style="margin-left:8px">Подписаться на канал</a>
+    </p>
+  </div>
+</section>
+
 <!-- БЛОК 6: финальный блок -->
 <section class="wrap" id="final">
   <div class="info">
@@ -361,6 +379,12 @@ document.querySelectorAll('a[href="#compare"]').forEach(function(a){
 document.querySelectorAll('a.quiz-link').forEach(function(a){
   a.addEventListener('click', function(){
     if (typeof ym !== 'undefined') { ym(114805940,'reachGoal','cta_quiz'); }
+  });
+});
+// Переходы в MAX: бот (воронка) и канал
+document.querySelectorAll('a[data-track]').forEach(function(a){
+  a.addEventListener('click', function(){
+    if (typeof ym !== 'undefined') { ym(114805940,'reachGoal', a.getAttribute('data-track')); }
   });
 });
 // Счётчик дней до основного периода ЕГЭ (1 июня 2027)
